@@ -53,6 +53,13 @@ Sebelum menghapus file atau simbol apapun, verifikasi: (1) seluruh referensi lan
 
 `1. Security & Safety` > `2. Production Stability` > `3. Correctness` > `4. Root Cause` > `5. Data Integrity` > `6. Reliability` > `7. Maintainability` > `8. Performance` > `9. Scalability` > `10. Elegance`
 
+## 4. `/ship` Structured Delivery, Stage 0 Read-Before-Plan & 19-Point Gate
+
+Gunakan alur [`skills/ship/SKILL.md`](../skills/ship/SKILL.md) (`ANALYZE`/`PLAN`/`BUILD`/`MIGRATE`/`ADOPT`/`ADVISE`/`AUDIT`) & `python3 tools/adopt_security_scanner.py`:
+1. **Stage 0 (`Read-Before-Plan`)**: Baca file target, callers, style/reusable assets, blast radius, dan risiko/test sebelum membuat rencana.
+2. **Stage 1–3 (`Phase -> Plan -> Task List`)**: Tetapkan jumlah fase eksak, batas kompatibilitas + SemVer, lalu eksekusi bedah mikro (`<300L`).
+3. **Stage 4 (`19-Point Code Quality Gate & 0–3 Advisory`)**: Penuhi 18 Pilar Clean Code + nol unused imports/broken links (`python3 tools/audit_redundancy.py .`) dengan `exit_code == 0`, serta sajikan maksimum `0–3` rekomendasi read-only untuk Boss Yerly.
+
 ### Checklist Pra-Serah Kode
 - [ ] Semua perubahan terkunci pada scope tugas (*zero unsolicited refactor*).
 - [ ] Nol unused imports, nol hardcoded secrets/paths, nol empty `try-catch`.

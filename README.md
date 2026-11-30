@@ -92,10 +92,12 @@ Semua playbook diindeks dan dirutekan secara selektif (hemat token) melalui [`pl
 
 ## ⚡ Quickstart CLI & Slash Commands
 
-### Slash Commands (`skills/`)
+### Slash Commands (`skills/` — 71 Skills)
 - `/yerly` — Aktivasi Yerly & Token Saver Mode ([`skills/yerly/SKILL.md`](skills/yerly/SKILL.md))
+- `/ship` — Stage 0 Read-Before-Plan, Phase Roadmap, 19-Point Code Quality Gate, SemVer, `/vibe-migrate` & `/adopt` ([`skills/ship/SKILL.md`](skills/ship/SKILL.md))
+- `/design-craft` — Motion physics, `DESIGN.md` governance, `break-ui` stress testing & UI refinement ([`skills/design-craft/SKILL.md`](skills/design-craft/SKILL.md))
 - `/antislop` / `/aslp` — Native Anti-Slop Craft Filter & Delivery Gate ([`skills/antislop/SKILL.md`](skills/antislop/SKILL.md))
-- `/audit`, `/debug`, `/createts`, `/katalon-spy`, `/login-ws`, `/nav-ws`, `/vibe` — Skill modular QA & Engineering
+- `/audit`, `/debug`, `/verify`, `/createts`, `/katalon-spy`, `/login-ws`, `/nav-ws`, `/rust-port`, `/raea`, `/context7`, `/reverse-engineer-anything`, & full `/vibe-*` SDLC suite (non-trading)
 
 ### Perintah CLI Cross-Platform (`package.json` & `tools/`)
 ```bash
@@ -112,6 +114,12 @@ npm run audit:katalon -- templates
 
 # Pantau anggaran token workspace
 npm run budget
+
+# Standalone Engineering, Audit, Safe-Pull & Design CLI (tools/)
+python3 tools/audit_redundancy.py .
+python3 tools/katalon_safe_pull.py --help
+python3 tools/adopt_security_scanner.py --help
+python3 tools/design_craft_helper.py --help
 ```
 
 ---
@@ -152,11 +160,14 @@ Yerly-Playground/
 │   ├── antislop_engine.py     # Multi-domain Anti-Slop static scanner
 │   ├── antislop_rules.py      # Registry aturan 3-tier EN/ID
 │   ├── audit_katalon.py       # Auditor lexical AST Groovy & KeywordUtil
+│   ├── audit_redundancy.py    # Auditor redundansi 7-kelas + hygiene AST/link/Katalon
+│   ├── katalon_safe_pull.py   # Worktree-simulated pull guard & atomic TC rescue v2
+│   ├── adopt_security_scanner.py # Scanner adopsi eksternal (+ design/context7/raea/rustport/clear_history)
 │   ├── generate_uat_testscript.py # Generator script UAT 4-sheet
 │   ├── token_saver.py         # Interactive mode selector
 │   └── sync.{sh,bat} / learn.{sh,bat} # Launcher ganda lintas OS
 ├── templates/                 # Template Master TC, Screen Flow, Bug Report & Sign-Off
-├── skills/                    # 10 skills modular (/yerly, /antislop, /aslp, /audit, dll.)
+├── skills/                    # 71 skills modular (/yerly, /ship, /design-craft, /antislop, /audit, /vibe-*, dll.)
 └── memory/                    # Curated long-term memory & daily notes
 ```
 

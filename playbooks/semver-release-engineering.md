@@ -62,7 +62,7 @@ Kelompokkan setiap versi dengan kategori baku: `Added`, `Changed`, `Deprecated`,
 ## 5. Golden 6-Step Release & GitHub Presentation Lattice
 
 Untuk setiap peluncuran repositori perdana (`v1.0.0`) maupun rilis naik versi berikutnya:
-1. **Descriptor & Changelog**: Selaraskan versi di `package.json` / `build.gradle` / `README.md` dan perbarui `CHANGELOG.md`.
+1. **Descriptor & Changelog**: Selaraskan versi di `package.json` / `build.gradle` / `README.md` dan perbarui `CHANGELOG.md`. Untuk badge di `README.md` GitHub, prioritaskan **Self-Hosted SVG Badges (`assets/badges/*.svg`)** yang tervalidasi XML (`ET.fromstring`) tanpa URL eksternal di dalam SVG agar kebal `HTTP 504` proxy `camo.githubusercontent.com`.
 2. **Empirical Clean Build & Zero-Secrets Audit**: Jalankan linter, test suite, dan build hingga 100% PASS (`exit_code == 0`), pastikan zero secrets/PII di `git ls-files`.
 3. **Atomic Commit & Annotated Tag**: Gunakan Conventional Commits (`feat:`, `fix:`, `chore(release):`) dan `git tag -a vX.Y.Z -m "Release vX.Y.Z: ..."`.
 4. **Push & GitHub About Metadata**: Push branch + tag, lalu pastikan deskripsi, homepage, dan topics terisi (`gh repo edit <org>/<repo> --description ... --add-topic ...`).

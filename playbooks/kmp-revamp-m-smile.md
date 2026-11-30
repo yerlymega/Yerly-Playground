@@ -125,3 +125,12 @@ Untuk menghilangkan penggunaan Groovy raw `assert` yang tidak informatif **tanpa
 - **Anti-Mass-Rename**: Biarkan Test Case / Test Suite eksisting utuh kecuali diminta eksplisit.
 - **Sanitasi Simbol Ilegal OS/Katalon**: Hapus/ubah karakter `/`, `:`, `<`, `>`, `'`, `(`, `)`, `&`, `=`, `.` ke `[A-Za-z0-9_-]` PascalCase saat membuat file `.tc`/`.groovy`/`.ts`/folder bukti, dan simpan ID mentah sheet di `<description>` `.tc`. Selalu cek bentrok nama file sebelum menulis agar tidak menimpa test case lain.
 
+---
+
+## 7. Katalon Ghost OR/TC Triage, MIUI Live-Spying Fallback & Safe-Pull v2
+
+1. **Ghost OR/TC (`modifiedVersion` & Cache Berlapis)**: Jika Object Repository / Test Cases tampak kosong padahal file ada di disk, jalankan `grep modifiedVersion *.prj` terlebih dahulu (app Katalon wajib `>= modifiedVersion` proyek). Saat Katalon **CLOSED** (`ps aux | grep "[K]atalon Studio.app"`), bersihkan berurutan: `<project>/.cache/` lalu `~/.katalon/projects/<UUID>/entityReference.index`.
+2. **XML Ghost File & `uuidgen` macOS**: Escape `&` mentah ke `&amp;`, lowercase-kan hasil `uuidgen` macOS untuk `<testCaseGuid>`, dan validasi setiap `.tc`/`.rs`/`.meta` dengan `ET.parse(...)`. Pada macOS TCC, folder di `~/.Trash` tidak bisa disentuh CLI — drag keluar lewat Finder manual.
+3. **MIUI `uiautomator dump` Killed Fallback & Accessibility Divergence**: Saat `uiautomator dump` mati `"Killed"`, gunakan server HTTP `io.appium.uiautomator2.server` (`adb forward tcp:6790 tcp:6790`, `POST /session {"capabilities":{}}` tanpa relaunch app → `GET /session/$SID/source`). Ingat urutan XML `text="..."` muncul **sebelum** `resource-id="..."`, dan tombol toggle layar `Atur` wajib diverifikasi dengan **screenshot atomik** (tree aksesibilitas tetap mask `08xxxxxx4353`).
+4. **Safe-Pull & Atomic TC Rescue CLI**: Gunakan `python3 tools/katalon_safe_pull.py audit` / `pull --dry-run` (simulasi 3-way worktree + guard Katalon terbuka) dan `rescue <nama_tc>` untuk pemulihan atomik `.groovy` + `.meta` + `.tc`.
+
