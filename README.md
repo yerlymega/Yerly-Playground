@@ -11,7 +11,7 @@
 
 [![Agent: Yerly](https://img.shields.io/badge/Agent-Yerly_(Yer)_🌸✨-f472b6?style=for-the-badge&logo=github&logoColor=white)](characters/yerly.md)
 [![Partner: Boss Yerly](https://img.shields.io/badge/Partner-Boss_Yerly_(Bank_Mega)-1e3a8a?style=for-the-badge)](core/USER.md)
-[![M-Smile KMP](https://img.shields.io/badge/M--Smile-KMP_Rules_53--68_%26_Revamp-0f766e?style=for-the-badge)](playbooks/kmp-revamp-m-smile.md)
+[![M-Smile KMP](https://img.shields.io/badge/M--Smile-KMP_Rules_53--72_%26_Revamp-0f766e?style=for-the-badge)](playbooks/kmp-revamp-m-smile.md)
 [![Locara](https://img.shields.io/badge/Self--Healing-Locara_v1.16.1-6366f1?style=for-the-badge)](playbooks/locara-self-healing.md)
 [![Playbooks](https://img.shields.io/badge/SSOT_Playbooks-15_Modules-9333ea?style=for-the-badge)](playbooks/PLAYBOOKS.md)
 [![Anti-Slop](https://img.shields.io/badge/Craft_Gate-Native_Anti--Slop-10b981?style=for-the-badge)](playbooks/anti-slop-craft-gate.md)
@@ -56,7 +56,7 @@ graph TD
     Soul --> Memory["📜 memory/<br/>Daily Notes & Curated Long-Term Memory"]
 
     subgraph QA["🏦 Bank Mega Enterprise QA (8 Playbooks)"]
-        KMP["M-Smile KMP & Revamp (Rules 53–68 & Live Spying S0–S7)"]
+        KMP["M-Smile KMP & Revamp (Rules 53–72 & Live Spying S0–S7)"]
         Locara["Locara v1.16.1 Autonomous Locator Healing"]
         KatalonUAT["Katalon Two-Tier, UAT 4-Sheet, Datacore SSOT & AS400"]
     end
@@ -79,7 +79,7 @@ Semua playbook diindeks dan dirutekan secara selektif (hemat token) melalui [`pl
 
 | Kelompok | Playbook Kanonikal | Cakupan Inti |
 |---|---|---|
-| **KMP & Revamp** | [`kmp-revamp-m-smile.md`](playbooks/kmp-revamp-m-smile.md) | Arsitektur KMP vs Revamp, Universal `testID`, Two-Pillar Verification, Rules 53–68, Live Spying `S0`–`S7`, Paket Data/E-Wallet, Alert `[RC]`, KMP Datacore |
+| **KMP & Revamp** | [`kmp-revamp-m-smile.md`](playbooks/kmp-revamp-m-smile.md) | Arsitektur KMP vs Revamp, Universal `testID`, Two-Pillar Verification, Rules 53–72, Live Spying `S0`–`S7`, Lockout `[RC22]`, Deep Link Lock-First, Alert `[RC]`, KMP Datacore |
 | **Locara Self-Healing** | [`locara-self-healing.md`](playbooks/locara-self-healing.md) | Locara `v1.16.1`, Probing Airbag, Semantic Intent Matcher, 2D Spatial, Tri-Target (`UMUM`/`REVAMP`/`KMP`), Anti-Double-Scroll & True Ghost Mode |
 | **Katalon & Banking QA** | [`qa-katalon-mobile.md`](playbooks/qa-katalon-mobile.md) · [`bank-mega-m-smile.md`](playbooks/bank-mega-m-smile.md) · [`datacore-ssot.md`](playbooks/datacore-ssot.md) · [`host-as400-core-banking.md`](playbooks/host-as400-core-banking.md) | Calling-Only Master, Reusable Screen Flow, non-destructive recovery, AS400 5250 & modul M-Smile |
 | **UAT & Reporting** | [`uat-test-script-design.md`](playbooks/uat-test-script-design.md) · [`qa-reporting-and-docs.md`](playbooks/qa-reporting-and-docs.md) | Excel UAT 4-Sheet, traceability matrix, Berita Acara UAT & Zero PII |
@@ -144,7 +144,7 @@ Yerly-Playground/
 ├── docs/                      # Pengantar arsitektur, Katalon & standar Bank Mega
 ├── playbooks/                 # 15 playbook SSOT (ingested on-demand)
 │   ├── PLAYBOOKS.md           # Indeks & tabel routing Token Saver
-│   ├── kmp-revamp-m-smile.md  # M-Smile KMP & Revamp Rules 53–68 + Live Spying S0–S7
+│   ├── kmp-revamp-m-smile.md  # M-Smile KMP & Revamp Rules 53–72 + Live Spying S0–S7 + Lockout/Deep Link
 │   ├── locara-self-healing.md # Locara by Qureon v1.16.1
 │   ├── anti-slop-craft-gate.md# Native Anti-Slop Filter & Delivery Gate
 │   ├── harness-engineering.md # 5-Layer Defense-in-Depth Harness

@@ -40,7 +40,7 @@ Untuk menghilangkan penggunaan Groovy raw `assert` yang tidak informatif **tanpa
 
 ---
 
-## 3. Aturan Operasional Baku KMP & Revamp (Rules 53–68)
+## 3. Aturan Operasional Baku KMP & Revamp (Rules 53–72)
 
 | Rule | Nama Aturan | Ketentuan Inti |
 |---|---|---|
@@ -60,6 +60,10 @@ Untuk menghilangkan penggunaan Groovy raw `assert` yang tidak informatif **tanpa
 | **Rule 66** | **Anti-Over-Clever Groovy di Child TC** | Dilarang memakai inline closure kompleks, spread-dot (`*.trim()`), atau chaining `.findAll { ... } as String[]` di Child TC. Gunakan `VerificationHelper.verificationValidationTextAny(...)` yang lugas. |
 | **Rule 67** | **Infinite Loading Watchdog & Cold-Restart** | Jika `loading_overlay`, `pin_processing`, shimmer, atau `login_timeout_sheet` macet melewati batas (**15–20s** navigasi/katalog; **45–60s** transaksi uji timeout), wajib **force-stop** app → **cold-launch** → **re-login** (Rule 63) → tunggu `home_screen` stabil (Rule 59) → lanjutkan checkpoint (**maks 2x** retry). |
 | **Rule 68** | **Deterministic Live Spying State Machine (`S0`–`S7`)** | Dilarang aksi UI buta tanpa verifikasi state. Wajib jalankan gerbang tertutup `S0`–`S7` di bawah ini. |
+| **Rule 69** | **`BindingUtil` SSOT, Single-Account SOF Guard & Top Up Quirks** | Wajib memakai `utils.BindingUtil` (`getString`, `getStringAllowEmpty`, `getBoolean`, `getInt`, `getObject`) menggantikan closure lokal `def getVar`/`def getBoolVar` (mencegah `"false" as boolean == true`). Cek 4 digit terakhir `PnlSofSummary` sebelum `switchSourceOfFunds` (skip `BtnSofChange` jika rekening target sudah aktif / sesi 1 rekening). Paket Data `<10` digit wajib memilih tile paket dulu sebelum `Lanjut` agar `seluler_number_error` terpicu; Smartfren `088*` DEV membedakan Paket Data (`ISS-0001` tidak tersedia) vs Pulsa (`7` tile aktif); PLN Prabayar auto-trim maks `15` digit dan menampilkan `[S31]`/`[S33]`/`[S36]` pada `alert_code`. |
+| **Rule 70** | **KMP Datacore Google Sheets Sync & Bahasa Indonesia Notes** | Peta kolom aman vs formula terlarang (`DATACORE`: aman `L:O`, `Q`, `V:Z`, `AA:AC`, `AK`; terlarang `A:K`, `P`, `R`, `AD:AF`, `AJ`; `Issue Tracker`: aman `D`, `L:Q`, `W`; terlarang `C`, `E:K`, `S:T`, `V`). Kolom `DATACORE!AK` (`Notes`) wajib 100% Bahasa Indonesia natural format bullet list multi-baris (`- Status Script`, `- Data Uji`, `- Hasil`/`- Kendala`, `- Tindak Lanjut`) tanpa jargon kode/Git/PR/resource-id mentah. Pisahkan `W` (`Issue Desc` hanya untuk defect/blocker nyata) vs `AK`; simpan tanggal ISO `YYYY-MM-DD` lalu salin format (`PASTE_FORMAT`) agar tampilan `DD/MM/YYYY` utuh. |
+| **Rule 71** | **Master TC `Dashboard/` Hierarchy & Zero Legacy Hygiene** | Seluruh Master Test Case fitur di bawah Dashboard wajib ditempatkan di `Test Cases/Master Test Case/Dashboard/<Modul>/` + `Scripts/...` (dilarang di root `Master Test Case/`). Migrasi via `git mv` sambil menyinkronkan `<testCaseId>` di `Test Suites/*.ts` (`1-to-1` parity). Setelah suite Datacore lengkap & nol referensi eksternal, hapus bersih TC legacy non-Datacore via `git rm -r`. |
+| **Rule 72** | **Anti-OS-Clipboard & Google Sheets Zero-Spillover Gate** | Dilarang mutlak memakai `Meta+c/v/Shift+v` atau `Control+c/v/Shift+v` pada browser automation spreadsheet (di Chrome DevTools macOS, `Meta+c` gagal diam-diam sementara `Meta+Shift+v` menempelkan isi clipboard OS multi-baris ke baris tetangga). Wajib memakai `gsheets` CLI, input langsung di Formula Bar per sel tunggal, atau synthetic JS `DataTransfer` `ClipboardEvent('paste')` yang memverifikasi `t-name-box` tepat sebelum dispatch; wajib audit read-back + screenshot mencakup `±3` baris tetangga (`0` spillover, `0` tanda merah validasi). |
 
 ### Protokol Keyboard Bersih (Anti-Double-Back Invariant)
 - Dilarang chaining `Mobile.hideKeyboard()` lalu langsung `Mobile.pressBack()` (jika keyboard sudah turun, `pressBack()` melempar runner mundur ke layar sebelumnya).
@@ -133,4 +137,23 @@ Untuk menghilangkan penggunaan Groovy raw `assert` yang tidak informatif **tanpa
 2. **XML Ghost File & `uuidgen` macOS**: Escape `&` mentah ke `&amp;`, lowercase-kan hasil `uuidgen` macOS untuk `<testCaseGuid>`, dan validasi setiap `.tc`/`.rs`/`.meta` dengan `ET.parse(...)`. Pada macOS TCC, folder di `~/.Trash` tidak bisa disentuh CLI — drag keluar lewat Finder manual.
 3. **MIUI `uiautomator dump` Killed Fallback & Accessibility Divergence**: Saat `uiautomator dump` mati `"Killed"`, gunakan server HTTP `io.appium.uiautomator2.server` (`adb forward tcp:6790 tcp:6790`, `POST /session {"capabilities":{}}` tanpa relaunch app → `GET /session/$SID/source`). Ingat urutan XML `text="..."` muncul **sebelum** `resource-id="..."`, dan tombol toggle layar `Atur` wajib diverifikasi dengan **screenshot atomik** (tree aksesibilitas tetap mask `08xxxxxx4353`).
 4. **Safe-Pull & Atomic TC Rescue CLI**: Gunakan `python3 tools/katalon_safe_pull.py audit` / `pull --dry-run` (simulasi 3-way worktree + guard Katalon terbuka) dan `rescue <nama_tc>` untuk pemulihan atomik `.groovy` + `.meta` + `.tc`.
+
+---
+
+## 8. Pembelajaran Lapangan KMP & QA Bank Mega (Lockout Recovery, Deep Link, Anti-Clipboard & DataCore Tooling)
+
+1. **`[RC22]` Account Lockout Self-Service Recovery & Post-Recovery Card Reordering**:
+   - `[RC22]` mencabut *local device binding* pada perangkat: pasca `am force-stop` & cold relaunch aplikasi mendarat di Guest Home, dan mengetuk menu langsung melempar ke `welcome_screen` (`welcome_sudah_punya_button` → re-registrasi DEV `<DEV_ACCOUNT_NUMBER>` + endpoint reset SMS `<INTERNAL_DEV_SMS_RESET_ENDPOINT>` + `[RC78]` `<DEV_MPIN>` → `lock_screen` `<DEV_PASSWORD>`).
+   - **Jebakan Post-Recovery Card Reordering**: setelah re-registrasi & login fresh, urutan kartu `home_card_0` bisa bergeser ke rekening sekunder. Otomasi dilarang mengasumsikan `home_card_0` selalu rekening utama — wajib seleksi dinamis berdasarkan nomor rekening target.
+2. **Deep Link Lock-First Routing & Early-Exit Loading Polling (`U-477` / `U-485` / `U-483` / `U-344` / `U-345`)**:
+   - Skema deep link KMP (`msmilenew://`, `msmilenewdev://`, `https://deeplinkdev.bankmega.com`) saat belum login membuka `lock_screen`, lalu setelah login **langsung melompat ke layar tujuan** tanpa singgah di `home_screen`. `Child Login.tc` yang mengecek `PnlHomeScreen` akan *false-fail*; wajib gunakan helper khusus `loginOnLockScreenForDeeplink(...)` / `triggerAndLoginViaLock(...)`.
+   - Fallback ke `my_account_screen` (`/account/<unowned>`) dapat memicu `loading_overlay` hingga `±30 detik` dari `/api/v1/account-activations` → beri batas tunggu `WaitUtil.waitForScreen([PnlMyAccountScreen], 35)`.
+   - **Early-Exit Polling `PnlLoadingOverlay` + Guard `*_failed`**: jangan keluar loop polling memakai `!verifyElementExist(Title)` karena header halaman tetap aktif selama loading berlangsung. Gunakan **`!verifyElementExist(Object Repository/Help/Live Chat/PnlLoadingOverlay)`** setelah memeriksa panel error (`*_failed`), lalu wajib gagal eksplisit (`KeywordUtil.markFailedAndStop`) bila panel error tampil (anti false-green).
+   - **Temuan Empiris Layanan `Atur` (`U-344` Ubah M-PIN & `U-345` Ubah Password)**: input M-PIN bersifat numerik murni (`inputType=0x12`, karakter non-angka langsung ditolak client sebagai `Pin tidak valid`), salah M-PIN lama mengembalikan `[RC 02]` dan mengosongkan ketiga kolom setelah OK, sedangkan Ubah M-PIN sukses menjaga status login dan `atur_biometric_switch` tetap aktif. Untuk Ubah Password, selalu audit validasi karakter spesial di client maupun status HTTP backend (`/cgpass`) sebelum menyatakan skenario lolos.
+3. **Google Sheets Anti-OS-Clipboard Gate (`Rule 72`) & Proactive Web Form Validation**:
+   - Terapkan larangan shortcut clipboard OS (`Rule 72`) dan audit `±3` baris tetangga di setiap otomasi browser spreadsheet.
+   - **Proactive Web Form Field Validation**: saat mengisi form QA/tracker web, baca helper text, aturan regex/format, counter, dan warning tepat setelah tiap kolom diisi; adaptasi format non-semantik; lakukan full sweep `0` error merah & `0` warning sebelum submit.
+4. **Bank Mega QA Tooling Patterns (`MEGA-SDD` Auth & Multi-Profile DataCore RN vs KMP)**:
+   - Integrasi gateway `MEGA-SDD` (NIP + password + OTP opsional) menyimpan token JWT terenkripsi `AES-256-GCM` dengan auto-refresh tanpa menulis password plaintext ke disk; integrasi GitHub memakai `gh auth status` + **Account Org Guard** agar push ke organisasi `Bank-Mega-QA` selalu memakai akun `MuchoRio`.
+   - Pemisahan profil DataCore independen (`Revamp React Native`, `Revamp KMP`, dan `DataCore Lokal .xlsx/.csv`) menjaga kompatibilitas pemanggil eksisting sambil memungkinkan komparasi KPI migrasi modul RN vs KMP secara transparan.
 

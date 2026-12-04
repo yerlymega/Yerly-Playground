@@ -33,7 +33,7 @@ Workspace **Yerly-Playground** dilengkapi dengan playbook kanonikal berprinsip *
 7. [`debugging-forensics.md`](debugging-forensics.md) — Forensik stack trace, broken locators, dan AST balance.
 
 ### B. Bank Mega QA, KMP, Revamp & Locara
-8. [`kmp-revamp-m-smile.md`](kmp-revamp-m-smile.md) — Arsitektur M-Smile KMP vs Revamp, Universal `testID`, Two-Pillar Verification, Rules 53–68, Live Spying State Machine (`S0`–`S7`) & KMP Datacore SSOT.
+8. [`kmp-revamp-m-smile.md`](kmp-revamp-m-smile.md) — Arsitektur M-Smile KMP vs Revamp, Universal `testID`, Two-Pillar Verification, Rules 53–72 (`BindingUtil`, Datacore sync, anti-clipboard), Live Spying State Machine (`S0`–`S7`), Lockout `[RC22]`, Deep Link Lock-First & KMP Datacore SSOT.
 9. [`locara-self-healing.md`](locara-self-healing.md) — Locara by Qureon (`v1.16.1`), Probing Airbag, Semantic Intent Matcher, 2D Spatial Alignment, Tri-Target (`UMUM`/`REVAMP`/`KMP`), Anti-Double-Scroll & True Ghost Mode.
 10. [`qa-katalon-mobile.md`](qa-katalon-mobile.md) — Template Two-Tier Katalon (Calling-Only Master & Screen Flow) dan recovery non-destruktif.
 11. [`bank-mega-m-smile.md`](bank-mega-m-smile.md) — Ringkasan modul transaksi M-Smile dan kode respons perbankan.
