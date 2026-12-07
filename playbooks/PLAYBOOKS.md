@@ -34,7 +34,7 @@ Workspace **Yerly-Playground** dilengkapi dengan playbook kanonikal berprinsip *
 
 ### B. Bank Mega QA, KMP, Revamp & Locara
 8. [`kmp-revamp-m-smile.md`](kmp-revamp-m-smile.md) — Arsitektur M-Smile KMP vs Revamp, Universal `testID`, Two-Pillar Verification, Rules 53–72 (`BindingUtil`, Datacore sync, anti-clipboard), Live Spying State Machine (`S0`–`S7`), Lockout `[RC22]`, Deep Link Lock-First & KMP Datacore SSOT.
-9. [`locara-self-healing.md`](locara-self-healing.md) — Locara by Qureon (`v1.16.1`), Probing Airbag, Semantic Intent Matcher, 2D Spatial Alignment, Tri-Target (`UMUM`/`REVAMP`/`KMP`), Anti-Double-Scroll & True Ghost Mode.
+9. [`locara-self-healing.md`](locara-self-healing.md) - Locara by Qureon (`v1.16.3`), Probing Airbag, Semantic Intent Matcher, 2D Spatial Alignment, Tri-Target (`UMUM`/`REVAMP`/`KMP`), Anti-Double-Scroll, True Ghost Mode & `file://` Dashboard.
 10. [`qa-katalon-mobile.md`](qa-katalon-mobile.md) — Template Two-Tier Katalon (Calling-Only Master & Screen Flow) dan recovery non-destruktif.
 11. [`bank-mega-m-smile.md`](bank-mega-m-smile.md) — Ringkasan modul transaksi M-Smile dan kode respons perbankan.
 12. [`datacore-ssot.md`](datacore-ssot.md) — Standar penamaan 5 segmen Datacore SSOT legacy Revamp.

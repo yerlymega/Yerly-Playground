@@ -2,7 +2,7 @@
 
 > **Document ID**: `KB-YERLY-LOCARA-001`  
 > **Status**: `CANONICAL & ACTIVE (P1 HIGH)`  
-> **Reference Release**: Locara Core `v1.16.1` (`Qureon/Locara`)  
+> **Reference Release**: Locara Core `v1.16.3` (`Qureon/Locara`)  
 > **Companion**: [`kmp-revamp-m-smile.md`](kmp-revamp-m-smile.md) · [`qa-katalon-mobile.md`](qa-katalon-mobile.md)
 
 ---
@@ -18,7 +18,7 @@ Pengujian regresi mobile enterprise (M-Smile Revamp & KMP) sering tersandung 3 m
 
 ---
 
-## 2. Fitur & Komponen Arsitektur Utama (`v1.16.1`)
+## 2. Fitur & Komponen Arsitektur Utama (`v1.16.3`)
 
 1. **Native Hook & Probing Airbag (`LocaraHook` + `LocaraKeywords`)**:
    - Mencegat keyword aksi (`tap`, `setText`, `getText`, `verifyElementText`) dan probe kehadiran (`verifyElementPresent`, serta `waitForElementPresent` secara opt-in).
@@ -37,8 +37,10 @@ Pengujian regresi mobile enterprise (M-Smile Revamp & KMP) sering tersandung 3 m
    - **Anti-Tampering**: File `.rs` asli tidak pernah ditimpa diam-diam tanpa izin `--fix` atau mode karantina `.healed.rs`.
 5. **Autonomous Overlay & Permission Airbag (`OverlayAirbag`)**:
    - Menangani popup sistem Android 14+ (`com.google.android.permissioncontroller` termasuk normalisasi curly apostrophe `U+2019` pada `"Don’t allow"`, `permission_allow_foreground_only_button`, `permission_deny_and_dont_ask_again_button`), Android `"Open with"` (`com.android.intentresolver`), dan Google Autofill Save (`autofill_save_no`), sembari melindungi tombol `"OK"` pada layar form aktif dengan `EditText`.
-6. **Offline Mission Control Dashboard (`100% Zero Outbound Network`)**:
-   - Menampilkan metrik healed actions, negative/probe healed, sanitized `.rs`, safety lockouts, serta **Spatial & Form Inspector** tanpa ketergantungan CDN eksternal.
+6. **Offline Mission Control Dashboard (`100% Zero Outbound Network` & `file://` Resilient)**:
+   - Menampilkan metrik healed actions, negative/probe healed, sanitized `.rs`, safety lockouts, serta **Spatial & Form Inspector** tanpa ketergantungan CDN eksternal, lengkap dengan kontras WCAG 2.2 AA, grid 3x2 tanpa angka dummy, dan `static-bootstrap.js` agar UI & icon SVG tetap berfungsi saat `dashboard/index.html` dibuka langsung via `file://`.
+7. **Rollout & CI `v1.16.3` (`Drivers/locara-1.16.3.jar`)**:
+   - Sudah terpasang dan ter-merge ke `main` di `Revamp_M-Smile` (PR `#858`) dan `KMP-Revamp_M-Smile` (PR `#74`, duplikat `locara-1.16.0.jar`/`1.16.1.jar` dibersihkan). Pastikan hanya ada 1 JAR `Drivers/locara-1.16.3.jar` lalu klik `Project -> Refresh` di Katalon Studio.
 
 ---
 
